@@ -7,8 +7,27 @@ class Owner(Enum):
     RED = "red"
 
 
+class TowerKind(Enum):
+    KING = "king"
+    PRINCESS = "princess"
+
+
 @dataclass(frozen=True)
 class Position:
     """Position on the arena in thousandths of a tile (1 tile = 1000 units)."""
     x: int
     y: int
+
+
+@dataclass
+class TowerState:
+    """A tower on the arena and its current hit points."""
+    owner: Owner
+    kind: TowerKind
+    position: Position
+    hp: int
+    max_hp: int
+
+    @property
+    def is_destroyed(self) -> bool:
+        return self.hp <= 0
