@@ -31,3 +31,18 @@ class TowerState:
     @property
     def is_destroyed(self) -> bool:
         return self.hp <= 0
+
+
+@dataclass
+class UnitState:
+    """A troop on the arena."""
+    unit_id: int
+    owner: Owner
+    name: str
+    position: Position
+    hp: int
+    max_hp: int
+
+    @property
+    def is_dead(self) -> bool:
+        return self.hp <= 0
