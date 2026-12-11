@@ -46,3 +46,17 @@ class UnitState:
     @property
     def is_dead(self) -> bool:
         return self.hp <= 0
+
+
+@dataclass
+class PlayerState:
+    """Everything one side owns: elixir, hand and card cycle."""
+    owner: Owner
+    elixir: int
+    hand: list[str]
+    queue: list[str]
+
+    @property
+    def next_card(self) -> str:
+        return self.queue[0]
+    
