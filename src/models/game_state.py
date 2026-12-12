@@ -1,4 +1,5 @@
-from dataclasses import dataclass
+import copy
+from dataclasses import dataclass, field
 from enum import Enum
 
 
@@ -59,4 +60,16 @@ class PlayerState:
     @property
     def next_card(self) -> str:
         return self.queue[0]
-    
+
+
+@dataclass
+class GameState:
+    """The full state of a match at one tick."""
+    tick: int
+    players: dict[Owner, PlayerState]
+    towers: list[TowerState]
+    units: list[UnitState] = field(default_factory=list)
+
+    def clone(self) -> "GameState" : 
+        """Return an independent copy of the state."""
+        return copy.deepcopy(self)
