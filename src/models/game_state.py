@@ -70,6 +70,6 @@ class GameState:
     towers: list[TowerState]
     units: list[UnitState] = field(default_factory=list)
 
-    def clone(self) -> "GameState" : 
+    def clone(self) -> "GameState": 
         """Return an independent copy of the state."""
         return copy.deepcopy(self)
