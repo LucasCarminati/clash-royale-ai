@@ -5,8 +5,9 @@ from src.constants import (
     MATCH_DURATION_TICKS,
     MAX_ELIXIR,
     TICKS_PER_SECOND,
+    TILE_SIZE,
 )
-from src.models.game_state import TowerState
+from src.models.game_state import PlayerState, TowerState, UnitState
 
 
 def format_time(tick: int) -> str:
@@ -30,3 +31,17 @@ def format_tower(tower: TowerState) -> str:
     if tower.is_destroyed:
         return f"{label}destroyed"
     return f"{label}{tower.hp}/{tower.max_hp}"
+
+
+def format_player(player: PlayerState) -> str:
+    """Return one line with the player's elixir, hand and next card."""
+    hand = ", ".join(player.hand)
+    return f"{player.owner.value:<6}elixir {format_elixir(player.elixir)}  hand: {hand}  next: {player.next_card}"
+
+
+def format_unit(unit: UnitState) -> str:
+    """Return one aligned line with the unit id, owner, name, hit points and position."""
+    unit_id = f"#{unit.unit_id}"
+    x = unit.position.x / TILE_SIZE
+    y = unit.position.y / TILE_SIZE
+    return f"{unit_id:<4}{unit.owner.value:<6}{unit.name:<11}{unit.hp}/{unit.max_hp}  at ({x:.1f}, {y:.1f})"
