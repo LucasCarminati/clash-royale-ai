@@ -1,3 +1,5 @@
+from src.display import format_state
+
 from src.models.game_state import (
     GameState,
     Owner,
@@ -41,4 +43,4 @@ def build_sample_match() -> GameState:
 
 
 if __name__ == "__main__":
-    print(build_sample_match())
+    print(format_state(build_sample_match()))
