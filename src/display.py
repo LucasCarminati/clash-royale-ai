@@ -7,7 +7,7 @@ from src.constants import (
     TICKS_PER_SECOND,
     TILE_SIZE,
 )
-from src.models.game_state import PlayerState, TowerState, UnitState
+from src.models.game_state import PlayerState, TowerState, UnitState, GameState
 
 
 def format_time(tick: int) -> str:
@@ -45,3 +45,26 @@ def format_unit(unit: UnitState) -> str:
     x = unit.position.x / TILE_SIZE
     y = unit.position.y / TILE_SIZE
     return f"{unit_id:<4}{unit.owner.value:<6}{unit.name:<11}{unit.hp}/{unit.max_hp}  at ({x:.1f}, {y:.1f})"
+
+
+def format_state(state: GameState) -> str:
+    """Return the whole match state as text for the terminal."""
+    lines = [
+        f"Clash Royale AI Agent | tick {state.tick} | time {format_time(state.tick)}", 
+        "",
+        "Players",
+    ]
+    for player in state.players.values():
+        lines.append(f"  {format_player(player)}")
+    lines.append("")
+    lines.append("Towers")
+    for tower in state.towers:
+        lines.append(f"  {format_tower(tower)}")
+    lines.append("")
+    lines.append("Units")
+    for unit in state.units:
+        lines.append(f"  {format_unit(unit)}")
+    if not state.units:
+        lines.append("  none")
+    return "\n".join(lines)
+
